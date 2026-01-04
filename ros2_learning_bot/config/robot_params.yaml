@@ -1,0 +1,148 @@
+# =============================================================================
+# Robot Parameters Configuration
+# =============================================================================
+#
+# This file contains all configurable parameters for the ros2_learning_bot.
+# Parameters can be loaded at launch time or modified at runtime using:
+#
+#   ros2 param set <node_name> <param_name> <value>
+#
+# LEARNING POINT: ROS2 Parameters
+# --------------------------------
+# Parameters allow you to configure node behavior without changing code.
+# Benefits:
+#   - Easy tuning without recompilation
+#   - Different configurations for different robots
+#   - Runtime adjustment for debugging
+#
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Robot Physical Parameters
+# -----------------------------------------------------------------------------
+# These match the TurtleBot3 Burger specifications
+# Modify if using a different robot
+
+robot:
+  # Wheel configuration
+  wheel_radius: 0.033          # Radius of each wheel (meters)
+  wheel_separation: 0.16       # Distance between wheel centers (meters)
+
+  # Base dimensions
+  base_radius: 0.15            # Robot base radius (meters)
+  base_height: 0.15            # Robot base height (meters)
+
+  # Velocity limits (safety constraints)
+  max_linear_velocity: 0.22    # Maximum forward/backward speed (m/s)
+  max_angular_velocity: 2.84   # Maximum rotation speed (rad/s)
+  min_linear_velocity: 0.01    # Minimum detectable movement (m/s)
+
+# -----------------------------------------------------------------------------
+# Sensor Configuration
+# -----------------------------------------------------------------------------
+# Parameters for the simulated sensors
+
+sensors:
+  # Laser scanner (LIDAR)
+  laser:
+    range_min: 0.12            # Minimum reliable range (meters)
+    range_max: 3.5             # Maximum range (meters)
+    samples: 360               # Number of samples per scan
+    update_rate: 5.0           # Scan frequency (Hz)
+    angle_min: 0.0             # Start angle (radians)
+    angle_max: 6.28            # End angle (radians, 2*pi)
+
+  # Odometry
+  odometry:
+    publish_rate: 30.0         # Odometry publish rate (Hz)
+    # Noise parameters (for realistic simulation)
+    linear_noise: 0.01         # Linear velocity noise (m/s)
+    angular_noise: 0.01        # Angular velocity noise (rad/s)
+
+  # Camera (if used)
+  camera:
+    width: 640                 # Image width (pixels)
+    height: 480                # Image height (pixels)
+    fov: 1.047                 # Field of view (radians, ~60 degrees)
+    update_rate: 30.0          # Frame rate (Hz)
+
+# -----------------------------------------------------------------------------
+# Behavior Parameters
+# -----------------------------------------------------------------------------
+# Tuning parameters for autonomous behaviors
+
+behaviors:
+  # Wall Follower
+  wall_follower:
+    target_distance: 0.35      # Desired distance from wall (meters)
+    linear_speed: 0.12         # Forward speed while following (m/s)
+    max_angular_speed: 1.0     # Maximum turn rate (rad/s)
+    kp: 1.5                    # Proportional gain for distance control
+    ki: 0.0                    # Integral gain (0 = P control only)
+    kd: 0.0                    # Derivative gain (0 = P control only)
+    wall_detect_distance: 0.8  # Max distance to consider as wall (meters)
+
+  # Obstacle Avoider
+  obstacle_avoider:
+    danger_distance: 0.35      # Emergency stop distance (meters)
+    warning_distance: 0.6      # Start avoiding distance (meters)
+    safe_distance: 1.0         # All clear distance (meters)
+    linear_speed: 0.15         # Normal forward speed (m/s)
+    angular_speed: 0.6         # Turn speed (rad/s)
+    reverse_speed: 0.08        # Reverse speed (m/s)
+
+  # Go To Goal
+  go_to_goal:
+    goal_tolerance: 0.1        # Distance to consider goal reached (meters)
+    heading_tolerance: 0.1     # Heading error to start driving (radians)
+    heading_deadband: 0.05     # Heading error to stop correcting (radians)
+    kp_angular: 1.5            # Proportional gain for heading
+    kp_linear: 0.5             # Proportional gain for distance
+    max_linear_speed: 0.2      # Maximum approach speed (m/s)
+    min_linear_speed: 0.05     # Minimum creep speed (m/s)
+    max_angular_speed: 1.0     # Maximum turn rate (rad/s)
+
+# -----------------------------------------------------------------------------
+# Control Loop Parameters
+# -----------------------------------------------------------------------------
+# Timing parameters for control loops
+
+control:
+  loop_rate: 10.0              # Main control loop frequency (Hz)
+  cmd_vel_timeout: 0.5         # Stop if no commands for this long (seconds)
+
+# -----------------------------------------------------------------------------
+# Visualization Parameters
+# -----------------------------------------------------------------------------
+# Settings for RViz markers and display
+
+visualization:
+  path_max_points: 500         # Maximum points in path history
+  marker_lifetime: 0.5         # Marker display duration (seconds)
+  obstacle_marker_size: 0.1    # Size of obstacle markers (meters)
+
+# =============================================================================
+# LEARNING EXERCISES
+# =============================================================================
+#
+# Exercise 1: Tune the wall follower
+# ----------------------------------
+# Try different values for wall_follower.kp:
+#   - kp=0.5: Slow response, may hit wall on turns
+#   - kp=1.5: Good balance (default)
+#   - kp=3.0: Fast but may oscillate
+#
+# Exercise 2: Adjust obstacle distances
+# -------------------------------------
+# Modify obstacle_avoider.danger_distance:
+#   - 0.2m: Robot gets very close before stopping
+#   - 0.5m: Robot stays further from obstacles
+#
+# Exercise 3: Speed tuning
+# ------------------------
+# Find the fastest safe speeds for your environment:
+#   - Start with low speeds
+#   - Gradually increase until behavior becomes unstable
+#   - Back off 20% for safety margin
+#
+# =============================================================================

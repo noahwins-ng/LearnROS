@@ -1,0 +1,384 @@
+<?xml version="1.0" ?>
+<!--
+  =============================================================================
+  Learning Arena - Gazebo World File
+  =============================================================================
+
+  This world provides a simple enclosed arena for learning robot navigation.
+
+  FEATURES:
+  - 10m x 10m enclosed area with walls
+  - Simple obstacles (boxes and cylinders)
+  - Good lighting for camera sensor
+  - Textured ground plane
+
+  LEARNING OBJECTIVES:
+  - Understand Gazebo world file structure
+  - See how obstacles are defined
+  - Learn about physics settings
+
+  CUSTOMIZATION:
+  - Add more obstacles by copying <model> blocks
+  - Change positions with <pose> (x y z roll pitch yaw)
+  - Adjust sizes with <size> or <radius>/<length>
+
+  =============================================================================
+-->
+
+<sdf version="1.6">
+  <world name="learning_arena">
+
+    <!-- ====================================================================
+         PHYSICS SETTINGS
+         ====================================================================
+         These settings affect simulation stability and speed.
+    -->
+
+    <physics type="ode">
+      <real_time_update_rate>1000</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>150</iters>
+          <sor>1.4</sor>
+        </solver>
+        <constraints>
+          <cfm>0.0</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>100.0</contact_max_correcting_vel>
+          <contact_surface_layer>0.001</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+
+    <!-- ====================================================================
+         LIGHTING
+         ====================================================================
+         Good lighting is important for camera sensors to work properly.
+    -->
+
+    <!-- Sun (main light source) -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- Additional ambient light for better visibility -->
+    <light name="overhead_light" type="point">
+      <pose>0 0 8 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>50</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <!-- ====================================================================
+         GROUND PLANE
+         ====================================================================
+         The floor of the arena.
+    -->
+
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- ====================================================================
+         ARENA WALLS
+         ====================================================================
+         Four walls creating a 10m x 10m enclosed space.
+         Wall height: 0.5m
+         Wall thickness: 0.1m
+    -->
+
+    <!-- North Wall (y = +5) -->
+    <model name="north_wall">
+      <static>true</static>
+      <pose>0 5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>10.2 0.1 0.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>10.2 0.1 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.6 0.6 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- South Wall (y = -5) -->
+    <model name="south_wall">
+      <static>true</static>
+      <pose>0 -5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>10.2 0.1 0.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>10.2 0.1 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.6 0.6 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- East Wall (x = +5) -->
+    <model name="east_wall">
+      <static>true</static>
+      <pose>5 0 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.1 10 0.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.1 10 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.6 0.6 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- West Wall (x = -5) -->
+    <model name="west_wall">
+      <static>true</static>
+      <pose>-5 0 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.1 10 0.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.1 10 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.5 0.5 0.5 1</ambient>
+            <diffuse>0.6 0.6 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ====================================================================
+         OBSTACLES
+         ====================================================================
+         Various obstacles for navigation practice.
+         Colors help identify different obstacles.
+    -->
+
+    <!-- Obstacle 1: Red Box (near center-left) -->
+    <model name="obstacle_box_1">
+      <static>true</static>
+      <pose>-2 1.5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.6 0.6 0.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.6 0.6 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.8 0.2 0.2 1</ambient>
+            <diffuse>0.9 0.3 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Obstacle 2: Blue Box (center-right) -->
+    <model name="obstacle_box_2">
+      <static>true</static>
+      <pose>2.5 -1 0.25 0 0 0.4</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.8 0.4 0.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.8 0.4 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.8 1</ambient>
+            <diffuse>0.3 0.3 0.9 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Obstacle 3: Green Cylinder (near north wall) -->
+    <model name="obstacle_cylinder_1">
+      <static>true</static>
+      <pose>0 3 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.3</radius>
+              <length>0.6</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.3</radius>
+              <length>0.6</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.8 0.2 1</ambient>
+            <diffuse>0.3 0.9 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Obstacle 4: Yellow Cylinder (south-east) -->
+    <model name="obstacle_cylinder_2">
+      <static>true</static>
+      <pose>3 -3 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <cylinder>
+              <radius>0.25</radius>
+              <length>0.5</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.2 1</ambient>
+            <diffuse>0.9 0.9 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Obstacle 5: Purple Box (north-west) -->
+    <model name="obstacle_box_3">
+      <static>true</static>
+      <pose>-3 3.5 0.25 0 0 0.8</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>0.5 0.5 0.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>0.5 0.5 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.6 0.2 0.8 1</ambient>
+            <diffuse>0.7 0.3 0.9 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Obstacle 6: Long wall for wall-following practice (south-west) -->
+    <model name="practice_wall">
+      <static>true</static>
+      <pose>-2 -2.5 0.25 0 0 0.3</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>2.5 0.15 0.5</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>2.5 0.15 0.5</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ====================================================================
+         GUI SETTINGS
+         ====================================================================
+         Initial camera position when Gazebo opens.
+    -->
+
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose>0 -12 10 0 0.6 1.57</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+  </world>
+</sdf>
